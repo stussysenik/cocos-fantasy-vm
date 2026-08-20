@@ -1,0 +1,86 @@
+{
+  "engine": "cocos-creator",
+  "version": "3.8.0",
+  "name": "fantasy-vm",
+  "title": "Fantasy VM Editor",
+  "description": "Deterministic interactive training authoring tool",
+  "author": "Fantasy VM",
+  
+  "settings": {
+    "orientation": "auto",
+    "designResolution": {
+      "width": 1920,
+      "height": 1080,
+      "fitHeight": true,
+      "fitWidth": false
+    }
+  },
+  
+  "modules": {
+    "graphics": true,
+    "physics": true,
+    "animation": true,
+    "audio": true,
+    "particle": true,
+    "terrain": false,
+    "tiled-map": false,
+    "spine": true,
+    "dragon-bones": false,
+    "physics-3d": "physx",
+    "primitive": true,
+    "profiler": true,
+    "geometry-renderer": true,
+    "particle-2d": true,
+    "ui": true,
+    "particle-system": true,
+    "skeletal-animation": true,
+    "camera": true,
+    "audio-source": true,
+    "sprite": true,
+    "label": true,
+    "mask": true,
+    "graphics": true,
+    "rich-text": true,
+    "toggle": true,
+    "button": true,
+    "progress-bar": true,
+    "scroll-view": true,
+    "slider": true,
+    "editbox": true,
+    "layout": true,
+    "widget": true,
+    "page-view": true,
+    "video-player": true,
+    "web-view": true,
+    "safe-area": true,
+    "mesh-renderer": true,
+    "skinned-mesh-renderer": true,
+    "light": true,
+    "directional-light": true,
+    "spot-light": true,
+    "point-light": true
+  },
+  
+  "scenes": [
+    {
+      "url": "db://assets/Scenes/Editor.scene",
+      "uuid": "editor-main"
+    },
+    {
+      "url": "db://assets/Scenes/Preview.scene",
+      "uuid": "preview-main"
+    },
+    {
+      "url": "db://assets/Scenes/Player.scene",
+      "uuid": "player-main"
+    },
+    {
+      "url": "db://assets/Scenes/Login.scene",
+      "uuid": "auth-login"
+    }
+  ],
+  
+  "launch": {
+    "scene": "db://assets/Scenes/Login.scene"
+  }
+}

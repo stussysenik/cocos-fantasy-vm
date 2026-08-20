@@ -1,0 +1,39 @@
+# Fantasy VM — PHP-FPM Service
+# /etc/systemd/system/php8.3-fpm-fantasyvm.service
+# 
+# Dedicated FPM pool for Fantasy VM.
+# Auto-restart on failure. Part of the 24/7 reliability layer.
+
+[Unit]
+Description=Fantasy VM PHP-FPM Pool
+After=network.target
+Requires=network.target
+
+[Service]
+Type=simple
+PIDFile=/run/php/php8.3-fpm-fantasyvm.pid
+ExecStart=/usr/sbin/php-fpm8.3 --nodaemonize --fpm-config /etc/php/8.3/fpm/pool.d/fantasyvm.conf
+ExecReload=/bin/kill -USR2 $MAINPID
+Restart=always
+RestartSec=2
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+# Security
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/fantasyvm/storage /var/log/php /run/php
+NoNewPrivileges=true
+
+# Resource limits
+MemoryMax=256M
+CPUQuota=50%
+TasksMax=20
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fantasyvm-php
+
+[Install]
+WantedBy=multi-user.target

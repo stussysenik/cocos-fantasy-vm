@@ -1,0 +1,32 @@
+# Fantasy VM — Health Monitor
+# /etc/systemd/system/fantasyvm-monitor.service
+# 
+# Lightweight monitoring daemon that:
+# - Checks PHP-FPM health every 10s
+# - Checks Nginx health every 10s
+# - Checks disk space every 60s
+# - Writes status to JSON file for status page
+# - Triggers alerts on failure
+#
+# Part of the 24/7 visual availability layer.
+
+[Unit]
+Description=Fantasy VM Health Monitor
+After=php8.3-fpm-fantasyvm.service nginx.service
+Wants=nginx.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+ExecStart=/usr/bin/bash /var/www/fantasyvm/infrastructure/bash-scripts/monitor-daemon.sh
+Restart=always
+RestartSec=3
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fantasyvm-monitor
+
+[Install]
+WantedBy=multi-user.target

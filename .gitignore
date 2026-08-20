@@ -1,0 +1,61 @@
+# ═══════════════════════════════════════════════════════════════
+# Fantasy VM — Git Ignore
+# ═══════════════════════════════════════════════════════════════
+
+# ─── Dependencies ────────────────────────────────────────────
+node_modules/
+package-lock.json
+
+# ─── Environment (NEVER commit) ──────────────────────────────
+.env
+.env.local
+.env.production
+.env.*.local
+
+# ─── Editor build artifacts ──────────────────────────────────
+product/editor/build/
+product/editor/library/
+product/editor/temp/
+product/editor/local/
+product/editor/settings/editor.json
+product/editor/packages/
+*.meta
+!assets/**/*.meta
+
+# ─── Backend storage (never commit user data) ────────────────
+product/backend/storage/*.db
+product/backend/storage/*.db-*
+product/backend/storage/exercises/
+product/backend/storage/assets/
+product/backend/storage/backups/
+product/backend/storage/.migration_*
+
+# ─── Logs ────────────────────────────────────────────────────
+*.log
+logs/
+/var/log/
+
+# ─── OS files ────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── IDE ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Build output ────────────────────────────────────────────
+dist/
+build/
+web-build/
+ios-build/
+android-build/
+
+# ─── Secrets ────────────────────────────────────────────────-
+*.pem
+*.key
+*.cert
+secrets/

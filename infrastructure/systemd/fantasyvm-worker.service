@@ -1,0 +1,45 @@
+# Fantasy VM — Maintenance Worker
+# /etc/systemd/system/fantasyvm-worker.service
+# 
+# Background worker for async tasks:
+# - Exercise export (cross-platform builds)
+# - AI inference queue
+# - Backup triggers
+# - Usage aggregation
+#
+# Runs a single PHP CLI process in a loop.
+# Auto-restart on failure.
+
+[Unit]
+Description=Fantasy VM Background Worker
+After=php8.3-fpm-fantasyvm.service
+Requires=php8.3-fpm-fantasyvm.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/fantasyvm/backend
+ExecStart=/usr/bin/php /var/www/fantasyvm/backend/src/Worker.php
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+# Security
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/fantasyvm/storage /var/log/fantasyvm
+NoNewPrivileges=true
+
+# Resource limits
+MemoryMax=128M
+CPUQuota=25%
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fantasyvm-worker
+
+[Install]
+WantedBy=multi-user.target
