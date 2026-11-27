@@ -1,17 +1,24 @@
-# Cocos Fantasy VM + Boring Stack Company OS
+# Cocos Fantasy VM + Company OS
 
-Lightweight, cross-platform visual understanding tool built with Cocos Creator, paired with a 24/7 self-hosted company OS on proven boring stack technologies.
+A deterministic Cocos kernel paired with a PHP/SQLite backend meant to run on one VPS.
 
-## Stack
-- Product: Cocos Creator 3.x (TypeScript), Vanilla JS/jQuery, PHP 8.3, SQLite
-- Infrastructure: Single VPS, Nginx, systemd, zero heavy orchestration
+**Reviewed 2026-11-27** · 2026-08-17 → 2026-08-20 · 2 commits
 
-## Repository Setup
-1. Initialize git: `git init`
-2. Install dependencies: No global dependencies required, all stack components are self-contained
-3. See `SPECS.md` for full implementation details and phases
+- **What it is** — Specs, a Cocos Creator editor kernel, a PHP API, and systemd/nginx deployment scripts.
+- **Focus** — Keep simulation behavior identical across platforms while avoiding orchestration overhead.
+- **Learning outcome** — See how fixed-point math and seed-locked RNG make a game kernel replayable.
+- **Innovation** — The kernel uses 16.16 fixed-point integers and a bit-packed history instead of floats, so identical input yields identical output on every device.
+- **Build** — 3 days, 2 commits
 
-## Implementation Phases
-1. **MVP (4 weeks)**: Core editor, web export, user auth, deploy to VPS
-2. **Core features (8 weeks)**: Cross-platform export, visual inference, billing
-3. **Scaling (ongoing)**: Advanced features, public hosting, monitoring
+## Screenshots / evidence
+
+No captured visual surface — the repo holds specs and source, with no exported editor build or screenshot.
+
+## Run
+
+No run commands in the source README — this is a spec and scaffold state; see `SPECS.md`.
+
+## Details
+
+- `product/editor/assets/Scripts/Kernel/Kernel.ts` defines `FP_SHIFT = 16` and a strictly ordered event queue.
+- Infrastructure targets a single VPS with Nginx, PHP-FPM, and systemd units.
